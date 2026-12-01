@@ -9,7 +9,7 @@ Uygulamada fark edeceğin değişiklikler burada. Daha eski sürümler için [Gi
 ### Yenilikler
 
 - **Formüller, diyagramlar ve daha eksiksiz Markdown:** yanıtlardaki LaTeX formülleri ve Mermaid diyagramları yerinde çizilir. Formülün kaynağını kopyalayabilir, diyagramı büyütebilir veya kaynağını görebilirsin. Tamamlanan kod blokları diline göre renklendirilir; uyarı kutuları, dipnotlar, açılır kapanır `<details>` ve listelerin içindeki kod, tablo ve formüller de çalışır. Fiyat ya da yoldaki `$` formül sayılmaz; hatalı veya yüklenemeyen içerik özgün metniyle gösterilir. Sohbetlerde, gruplarda, geçmişte ve önizleme panelinde aynıdır; kendi mesajlarındaki kod ve formüller de gösterilir.
-- **Ayarlarda Veri içe aktar sayfası:** WorkBuddy’deki zamanlanmış görevler ve anılar ileride buradan kopyalanacak; yalnızca ekler, üzerine yazmaz ve kaynağı değiştirmez. WorkBuddy içe aktarma yöntemi henüz doğrulanıyor, bu yüzden bu sürümde içe aktarma yapılamaz. QwenWork, Claude Code, Codex ve Doubao Work yakında. Beceriler yine Beceri kitaplığım’dan içe aktarılır.
+- **Ayarlarda Veri içe aktar sayfası:** bu sürümde henüz içe aktarma yapılamaz. WorkBuddy içe aktarma yöntemi doğrulanıyor; QwenWork, Claude Code, Codex ve Doubao Work yakında. Beceriler yine Beceri kitaplığım’dan içe aktarılır.
 
 ### İyileştirmeler ve düzeltmeler
 

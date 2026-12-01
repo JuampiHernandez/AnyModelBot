@@ -9,7 +9,7 @@ This covers changes you'll notice in the app. For older versions, see the [GitHu
 ### New
 
 - **Formulas, diagrams and fuller Markdown:** LaTeX formulas and Mermaid diagrams in replies are drawn in place. You can copy a formula's source, enlarge a diagram or view its source. Finished code blocks are highlighted by language, and callouts, footnotes, collapsible `<details>` and code, tables and formulas inside lists work too. A `$` in a price or path isn't taken for a formula, and anything malformed or unavailable shows its original text. Chats, groups, message history and the preview panel all behave the same, and code and formulas in your own messages are shown too.
-- **Import data page in Settings:** this is where scheduled tasks and memories from WorkBuddy will be copied in, adding only, never overwriting and never changing the source. The WorkBuddy import method is still being confirmed, so nothing can be imported in this version. QwenWork, Claude Code, Codex and Doubao Work are coming soon. Skills are still imported in My skill library.
+- **Import data page in Settings:** nothing can be imported in this version yet. The WorkBuddy import method is still being confirmed, and QwenWork, Claude Code, Codex and Doubao Work are coming soon. Skills are still imported in My skill library.
 
 ### Improvements and fixes
 

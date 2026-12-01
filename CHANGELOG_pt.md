@@ -9,7 +9,7 @@ Aqui estão as mudanças que você vai notar no app. Para versões mais antigas,
 ### Novidades
 
 - **Fórmulas, diagramas e Markdown mais completo:** fórmulas LaTeX e diagramas Mermaid são desenhados na própria resposta. Você pode copiar o código de uma fórmula, ampliar um diagrama ou ver o código dele. Blocos de código concluídos são coloridos conforme a linguagem, e funcionam avisos, notas de rodapé, `<details>` recolhíveis e código, tabelas e fórmulas dentro de listas. Um `$` em preço ou caminho não é tratado como fórmula, e o que estiver malformado ou não carregar aparece como texto. Vale para conversas, grupos, histórico e painel de visualização, e o código e as fórmulas das suas mensagens também aparecem.
-- **Página Importar dados nas configurações:** aqui você poderá copiar tarefas agendadas e memórias do WorkBuddy, apenas adicionando, sem sobrescrever nem alterar a origem. O método de importação do WorkBuddy ainda está sendo confirmado, então ainda não é possível importar nesta versão. QwenWork, Claude Code, Codex e Doubao Work chegarão em breve. As habilidades continuam sendo importadas em Minha biblioteca de habilidades.
+- **Página Importar dados nas configurações:** ainda não é possível importar nada nesta versão. O método de importação do WorkBuddy está sendo confirmado, e QwenWork, Claude Code, Codex e Doubao Work chegarão em breve. As habilidades continuam sendo importadas em Minha biblioteca de habilidades.
 
 ### Melhorias e correções
 
