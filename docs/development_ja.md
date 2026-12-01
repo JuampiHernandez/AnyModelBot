@@ -291,6 +291,8 @@ MIT です。`LICENSE` を参照してください。magpie（MIT、改変した
 
 マイスキルライブラリ：`src/skills/library.ts` は、このパソコンから取り込んだ項目とライブラリに登録した項目を保存します（`skill-library/`。パッケージは内容ダイジェストごと、ボットはオン・オフだけを持つ）。`UserSkills.libraryView` はボットに入れたスキルと自分で保存したスキルを同じ索引にまとめ、ボットのスキルは別のボットに追加したときか元のボットを削除したときだけライブラリに登録します。`src/skills/local-import.ts` は発見（6 つの自動ルート、選んだフォルダ、リンクの境界）、確認時のチェック（呼び出し制限、個人的なファイル、プラットフォーム変数、同一内容）、項目ごとの取り込み（リクエスト ID で冪等、確認後に元が変わったら書き込まない）を担当します。API は `src/web/routes/skill-library.ts` にあり、探す機能はループバック経由のデスクトップアプリにだけ開放します。
 
+データの取り込み（設定 › データの取り込み）：`src/dataimport/service.ts` がエンジン（検出、プレビュー、1 件ずつの書き込み、台帳、バッチ、中止、再試行、終了後の照合）、`types.ts` が取り込み元アダプターのインターフェース、`schedule-map.ts` が実行条件の変換（意味が違うものはスキップ）、`memories.ts` が記憶の分割と秘密情報の除外です。取り込み元は WorkBuddy（`workbuddy.ts`）だけで、場所と形式を確認できていないため `confirmed` は `false` です。画面には「取り込み方法を確認中」と表示し、API は検出を拒否します。取り込んだルールはオフで、依存がそろうまでオンにできません（`src/tasks/imported.ts`）。API は `src/web/routes/data-import.ts`、画面は `ui/components/data-import.js` にあります。
+
 `src/store/chat-search.ts` は SQLite の検索索引、絞り込み、ページ分割、元のメッセージの前後関係を扱います。全体検索は `ui/screens/message-search.js`、現在のチャット内検索は `ui/components/chat-search.js` にあります。ローカル DB を直接読み、モデルは呼び出しません。
 
 関連テストは `test/skills*.test.ts` と `test/chat-search*.test.ts` です。ブラウザー検証用 Chromium は `AMB_TEST_CHROME` で指定できます。DSH があれば、スキルの発見、読み込み、資料の参照、作業中の無効化も検証します。

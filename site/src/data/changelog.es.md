@@ -4,6 +4,18 @@
 
 Aquí se recogen los cambios que notarás en la app. Para versiones anteriores, consulta las [versiones publicadas en GitHub](https://github.com/modelflare-ai/AnyModelBot/releases).
 
+## 0.1.50 - 2026-12-01
+
+### Novedades
+
+- **Fórmulas, diagramas y Markdown más completo:** las fórmulas LaTeX y los diagramas Mermaid se dibujan en la propia respuesta. Puedes copiar el código de una fórmula, ampliar un diagrama o ver su código. Los bloques de código terminados se colorean según el lenguaje y funcionan los avisos, las notas al pie, los `<details>` plegables y el código, las tablas y las fórmulas dentro de listas. Un `$` en un precio o una ruta no se toma por fórmula, y lo que esté mal escrito o no se cargue se muestra como texto. Es igual en chats, grupos, historial y panel de vista previa, y también se muestran el código y las fórmulas de tus mensajes.
+- **Página Importar datos en la configuración:** aquí podrás copiar tareas programadas y recuerdos de WorkBuddy, solo añadiendo, sin sobrescribir ni modificar el origen. El método de importación de WorkBuddy aún se está confirmando, así que en esta versión todavía no se puede importar. QwenWork, Claude Code, Codex y Doubao Work llegarán pronto. Las habilidades se siguen importando en Mi biblioteca de habilidades.
+
+### Mejoras y correcciones
+
+- **Los detalles de las habilidades se leen mejor:** el cuadro es más ancho y ocupa como máximo tres cuartos de la ventana, con el título y el botón de cerrar siempre visibles. Origen, bots que la usan, archivos, fecha de importación y ubicación aparecen por separado, y puedes copiar la ruta completa. Las descripciones largas se expanden y las instrucciones se muestran para leer, sin el encabezado YAML ni imágenes externas. Lo que no se pueda leer se puede reintentar por separado.
+- **Lista de habilidades más clara:** cada fila muestra el nombre, el estado real, una etiqueta de origen y una línea de descripción que ya no corta las palabras. Los ejemplos pasan a los detalles. Mientras un bot trabaja, activar o desactivar indica que se aplica cuando termine la tarea actual. Si no se puede guardar, el interruptor vuelve a su valor y te pide reintentar.
+
 ## 0.1.49 - 2026-11-26
 
 ### Novedades

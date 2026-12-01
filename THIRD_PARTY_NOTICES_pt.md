@@ -16,11 +16,23 @@ https://github.com/tailwindlabs/heroicons/releases/tag/v2.2.0
 
 Os controles dos painéis esquerdo e direito usam `panel-left` / `panel-right` do Lucide 1.73.0, mantendo o retângulo arredondado com uma linha vertical da versão anterior. Código e origem: `ui/icons/lucide.js` e `ui/icons/lucide-source.json`. Licenças ISC / MIT completas: [ui/icons/lucide-LICENSE](./ui/icons/lucide-LICENSE).
 
-## highlight.js (destaque de código no painel de visualização)
+## highlight.js (destaque de código)
 
-A visualização de código do painel e os blocos de código em Markdown são destacados com o highlight.js 11.12.0. Só o núcleo e 31 linguagens comuns são distribuídos (a compilação oficial em módulos ES do pacote npm `@highlightjs/cdn-assets`), em `ui/vendor/hljs/`, copiados por `scripts/vendor-hljs.mjs`. O highlight.js usa a licença BSD-3-Clause, com direitos autorais de Ivan Sagalaev e colaboradores; a licença completa está em [ui/vendor/hljs/LICENSE](./ui/vendor/hljs/LICENSE).
+A visualização de código do painel e os blocos de código das conversas e documentos são destacados com o highlight.js 11.12.0. Só o núcleo e 43 linguagens comuns são distribuídos (a compilação oficial em módulos ES do pacote npm `@highlightjs/cdn-assets`), em `ui/vendor/hljs/`, copiados por `scripts/vendor-hljs.mjs`. O highlight.js usa a licença BSD-3-Clause, com direitos autorais de Ivan Sagalaev e colaboradores; a licença completa está em [ui/vendor/hljs/LICENSE](./ui/vendor/hljs/LICENSE).
 
 https://github.com/highlightjs/highlight.js
+
+## KaTeX (fórmulas)
+
+As fórmulas das conversas e do painel de visualização são compostas com o KaTeX 0.19.1, com a extensão mhchem para química. Só os módulos ES, a folha de estilos e as fontes woff2 são distribuídos, em `ui/vendor/katex/`, copiados do pacote npm com verificação de integridade por `scripts/vendor-markdown.mjs`. O KaTeX usa a licença MIT, com direitos autorais de Khan Academy e colaboradores; a licença completa está em [ui/vendor/katex/LICENSE](./ui/vendor/katex/LICENSE).
+
+https://github.com/KaTeX/KaTeX
+
+## Mermaid (diagramas)
+
+Os diagramas das conversas e do painel de visualização são desenhados com o Mermaid 12.3.0. A compilação em módulos ES para navegador é distribuída em `ui/vendor/mermaid/` (inclui d3, cytoscape, elkjs, DOMPurify e outras dependências, cada uma com a própria licença; a lista está em `ui/vendor/mermaid/VERSION`), copiada do pacote npm com verificação de integridade por `scripts/vendor-markdown.mjs`. O Mermaid usa a licença MIT, com direitos autorais de Knut Sveidqvist e colaboradores; a licença completa está em [ui/vendor/mermaid/LICENSE](./ui/vendor/mermaid/LICENSE).
+
+https://github.com/mermaid-js/mermaid
 
 ## magpie (gateway de modelos integrado, distribuído como binário; parte dos estilos da interface foi adaptada dele)
 

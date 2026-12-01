@@ -25,6 +25,7 @@ import { CommunityLinks } from "../components/community.js";
 import { QQ_GROUP } from "../lib/community.js";
 import { openFeedback } from "../lib/feedback.js";
 import { CollabPane } from "../components/collab.js";
+import { DataImportPane } from "../components/data-import.js";
 import { ConnectionSheets, connectionRows, useConnections } from "./connections.js";
 import { PwshHint } from "../components/pwsh-hint.js";
 import { OfficialKeyForm, officialName } from "../components/official-keys.js";
@@ -45,10 +46,13 @@ export const TABS = [
   ["collab", "settings.tabs.collab", "chats"],
   ["privacy", "settings.tabs.privacy", "lock"],
   ["network", "settings.tabs.network", "globe"],
+  ["dataImport", "settings.tabs.dataImport", "download"],
   ["data", "settings.tabs.data", "database"],
   ["troubleshoot", "settings.tabs.troubleshoot", "pulse"],
   ["about", "settings.tabs.about", "info"],
 ];
+/** 整页是自己的面板、没有普通行的分页 */
+const PANES = new Set(["aboutMe", "collab", "dataImport"]);
 const tabLabel = (key) => t(key);
 const ZOOMS = [
   [1, "100%"],
@@ -554,6 +558,9 @@ export function SettingsScreen({ tab, query: q, onQuery: setQ, onTab, focusRow, 
         keys: t("settings.rows.diagnostics.keys"),
         go: () => onTab?.("troubleshoot") },
       // 关于我、机器人协作是单独的面板，这两行只给搜索用
+      // 数据导入也是单独的面板（data-import.js），这一行只给搜索用
+      { tab: "dataImport", id: "data-import", name: t("settings.tabs.dataImport"), sub: t("dataImport.desc"), keys: t("dataImport.keys"), searchOnly: true,
+        go: () => { setQ(""); onTab?.("dataImport"); } },
       { tab: "aboutMe", id: "about-me", name: t("aboutMe.title"), sub: t("aboutMe.desc"), keys: t("aboutMe.keys"), searchOnly: true,
         go: () => { setQ(""); onTab?.("aboutMe"); } },
       { tab: "collab", id: "collab", name: t("collab.title"), sub: t("collab.desc"), keys: t("collab.keys"), searchOnly: true,
@@ -584,7 +591,7 @@ export function SettingsScreen({ tab, query: q, onQuery: setQ, onTab, focusRow, 
     <div class="set-head"><h1 class="set-title">${title}</h1></div>
     <div class="set-body">
       ${!s && html`<div class="list"><div class="row"><${Skeleton} w="40%" /></div><div class="row"><${Skeleton} w="55%" /></div></div>`}
-      ${s && !shown.length && (needle || (tab !== "aboutMe" && tab !== "collab")) && html`<p class="set-none">${t("settings.noMatch")}</p>`}
+      ${s && !shown.length && (needle || !PANES.has(tab)) && html`<p class="set-none">${t("settings.noMatch")}</p>`}
       ${s && !needle && tab === "general" && html`<${PwshHint} inSettings />`}
       ${s && !needle && tab === "appearance" && html`<div class="set-part">${t("settings.groups.theme")}</div>
         <${ThemeCards} value=${mode} flash=${flash === "theme"} onChange=${(m) => { setThemeMode(m); saved(); }} />`}
@@ -594,7 +601,8 @@ export function SettingsScreen({ tab, query: q, onQuery: setQ, onTab, focusRow, 
       </div>`}
       ${s && !needle && tab === "aboutMe" && html`<${AboutMePane} />`}
       ${s && !needle && tab === "collab" && html`<${CollabPane} onSignIn=${() => (managed ? setSheet("login") : onTab?.("modelflare"))} />`}
-      ${s && !needle && (tab === "aboutMe" || tab === "collab") ? "" : s && !needle && tab === "troubleshoot" ? html`<${TroubleshootPane} bots=${bots} desktop=${desktop} />` : parts.map(({ label, note, rows: list }) => html`${label && html`<div class="set-part">${label}</div>`}${note && html`<p class="set-note">${note}</p>`}
+      ${s && !needle && tab === "dataImport" && html`<${DataImportPane} bots=${bots || []} />`}
+      ${s && !needle && PANES.has(tab) ? "" : s && !needle && tab === "troubleshoot" ? html`<${TroubleshootPane} bots=${bots} desktop=${desktop} />` : parts.map(({ label, note, rows: list }) => html`${label && html`<div class="set-part">${label}</div>`}${note && html`<p class="set-note">${note}</p>`}
         <div class="list">${list.map((r) => r.custom || html`<${Row} key=${r.id} id=${r.id} name=${r.name} sub=${r.sub} title=${r.title || r.sub} go=${r.go} href=${r.href} ext=${r.ext} disabled=${r.disabled} flash=${flash === r.id || conn.fresh === r.id}>${r.ctl}<//>`)}</div>`)}
     </div>
     ${notices && html`<${NoticesSheet} onClose=${() => setNotices(false)} />`}

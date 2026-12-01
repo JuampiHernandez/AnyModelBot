@@ -169,7 +169,7 @@ docker exec amb cat /data/ui-token     # 打开 http://<主机>:3600/?token=<令
 
 消息里的文件卡片、图片（含 Markdown 图片）、HTTP(S) 链接和本地文件链接会打开右侧「预览」。普通对话、专业 Bot、群聊与历史消息共用入口；每个机器人一套标签，群聊、历史消息搜索结果各一套，最多 12 个，重启后清空。面板从上到下是标签行（类型图标、右键菜单、「+」列出本对话交付的文件）、文件信息行（文件名、桌面版的在文件夹中显示、辅助信息、视图切换、「⋯」）和内容区。「预览」有标签时面板用宽尺寸（和工作台共用 `prefs.workW`），顶栏的「放大」铺满整个应用窗口。视图切换、内容缩放、自动换行记在本机（`ui/lib/preview-prefs.js`）。按 Ctrl/⌘ 点击网页链接仍使用浏览器的新标签页。
 
-支持 Markdown（图片、任务列表、大纲、原文）、代码与纯文本（行号、着色、自动换行）、JSON（格式化、折叠）、CSV / TSV（表格、排序、搜索、编码切换）、HTML（预览 / 源码）、图片（缩放、拖动）、PDF 和网址。文本超过 2 MB 只显示前 2 MB（截到整行），CSV 读前 10 MB、表格最多显示 5 万行；文本按 UTF-8、带 BOM 的 UTF-8、GBK 自动识别，也能按指定编码重读。Office 等不支持的格式、空文件、超过 32 MB 的网页各有状态和按钮。着色用随界面打包的 highlight.js（只含约 30 种语言，`ui/vendor/hljs/`，由 `scripts/vendor-hljs.mjs` 从开发依赖复制）。外部网页使用隔离 iframe，网站可能禁止嵌入或要求登录，此时使用「在浏览器中打开 ↗」。不会通过反向代理绕过网站的嵌入限制。
+支持 Markdown（图片、任务列表、大纲、原文）、代码与纯文本（行号、着色、自动换行）、JSON（格式化、折叠）、CSV / TSV（表格、排序、搜索、编码切换）、HTML（预览 / 源码）、图片（缩放、拖动）、PDF 和网址。文本超过 2 MB 只显示前 2 MB（截到整行），CSV 读前 10 MB、表格最多显示 5 万行；文本按 UTF-8、带 BOM 的 UTF-8、GBK 自动识别，也能按指定编码重读。Office 等不支持的格式、空文件、超过 32 MB 的网页各有状态和按钮。着色用随界面打包的 highlight.js（只含约 40 种语言，`ui/vendor/hljs/`，由 `scripts/vendor-hljs.mjs` 从开发依赖复制）。外部网页使用隔离 iframe，网站可能禁止嵌入或要求登录，此时使用「在浏览器中打开 ↗」。不会通过反向代理绕过网站的嵌入限制。
 
 文件读取沿用 `resolveFile` 的工作区/已交付文件边界。`GET /amb/api/conversations/:id/file/preview?path=&encoding=` 返回预览描述（`kind`：text / html / image / pdf / empty / unsupported / tooLarge，文本带 `encoding`、`truncated`、`totalLines`），普通文件接口加 `download=1` 强制下载；桌面版 `POST …/file/save` 弹出系统保存对话框（`DesktopHooks.saveFileAs`），`POST …/file/browser` 用系统默认浏览器打开 HTML（`DesktopHooks.openFileInBrowser`）。`GET /amb/api/delivered-files?conv=` 列出本对话交付的文件；`GET /amb/api/preview-watch?t=` 是已打开标签的文件变化推送（`src/web/preview-watch.ts`：签名稳定 1 秒后才报，先删再写不报消失）。生成的 HTML 经 `src/web/file-previews.ts` 获得 1 小时有效的随机访问地址（标签开着时界面经 `POST /amb/api/preview-grants/renew` 续期）；无需控制台 Cookie，只能加载入口文件所在目录内的允许类型资源（网页、样式、脚本、图片、字体、音视频），单个资源上限 32 MB。预览的网页按不可信内容对待：只有脚本和字体带 CORS（ES 模块、`@font-face` 在不透明来源里没有它加载不了），其余资源只能显示，页面脚本读不到内容（`connect-src 'none'`，不能 `fetch` / XHR，画布读不回图片像素）；JSON 等数据文件不提供，页面要用的数据请内联进 HTML 或写成脚本。目录外、跨机器人、符号链接越界、硬链接和可执行附件均不开放；工作区外已交付的 HTML 只开放入口文件。HTML 使用不透明来源沙箱，可以加载相对 CSS、JS、图片及 HTTPS 静态资源，但不能访问控制台 API、父页面、表单提交或子框架；页面里注入的小脚本把链接点击报给面板（同目录的网页新开标签，外部链接用系统浏览器 / 新标签页）。开发服务器、依赖后端接口的完整应用应通过外部网页入口访问。
 
@@ -312,6 +312,8 @@ MIT，见 `LICENSE`；第三方组件（magpie MIT——含界面样式改编、
 用户入口与 ZIP 格式见[技能使用说明](./skills.md)。`src/skills/archive.ts` 校验 ZIP 路径、解压上限和 `SKILL.md`，`service.ts` 按机器人保存包、启用状态和版本指纹；`src/web/skills.ts` 提供预览与管理接口。DSH 空闲后部署启用项，变更不会中断运行中的回合、子代理或后台命令。`src/botkit/installer.ts` 在目录 Bot 升级时检查用户技能重名。
 
 「我的技能库」：`src/skills/library.ts` 保存从本机导入和登记进库的条目（`skill-library/`，按内容摘要存包，机器人只记开关）；`UserSkills.libraryView` 把各机器人装的旧技能、「我存的」合进同一份索引，旧技能加到别的机器人或所在机器人被删时才登记进库。`src/skills/local-import.ts` 负责本机发现（六个自动根、手选文件夹、链接边界）、预览校验（调用限制、私人文件、平台变量、同内容判定）和逐项导入（请求号幂等、预览后变化不写）；接口在 `src/web/routes/skill-library.ts`，只在本机回环访问的桌面版里开放查找。
+
+数据导入（设置 › 数据导入）：`src/dataimport/service.ts` 是引擎（检测、预览、逐项写入、账本、批次、取消、重试、退出后核对），`types.ts` 是来源适配器的接口，`schedule-map.ts` 把来源的触发方式映射成这边的时间表（含义不同的一律跳过），`memories.ts` 在本机拆分记忆并排除密钥。一期只有 WorkBuddy（`workbuddy.ts`），它的本机位置和格式还没核实，`confirmed` 为 `false`：界面只写「导入方式确认中」，接口拒绝检测。导入的规则是关着的，依赖没齐（`src/tasks/imported.ts`）不能开。接口在 `src/web/routes/data-import.ts`，界面在 `ui/components/data-import.js`。
 
 `src/store/chat-search.ts` 在 SQLite 中维护消息搜索索引，提供过滤、分页与原消息上下文；`ui/screens/message-search.js` 是全局搜索，`ui/components/chat-search.js` 负责当前聊天查找。搜索直接读取本机数据库，不经过模型。
 

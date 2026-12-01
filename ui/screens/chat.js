@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import { html, Icon, IconButton, CopyButton, Badge, Notice, Skeleton, autoGrow } from "../components/ui.js";
 import { BotAvatar } from "../components/avatar.js";
-import { Markdown, Linkified } from "../components/markdown.js";
+import { Markdown, MarkdownLine, Linkified } from "../components/markdown.js";
 import { Composer, setConvModel, useConvModel } from "../components/composer.js";
 import { officialSource } from "../lib/models.js";
 import { classifyError, redact, uiActionOf } from "../lib/errors.js";
@@ -242,14 +242,14 @@ export function PromptCard({ requestId, fallback, chatBot }) {
   return sign(html`<div class=${`card${pending ? "" : " done"}`}>
     ${row.taskTitle && html`<div class="meta"><span>${t("chat.question.taskAsks", { title: row.taskTitle })}</span></div>`}
     ${qs.map((q) => html`<div class="q-block">
-      <div class="q">${q.question}</div>
-      ${q.detail && html`<div class="q-detail">${q.detail}</div>`}
+      <div class="q"><${MarkdownLine} text=${q.question} /></div>
+      ${q.detail && html`<div class="q-detail"><${Markdown} text=${q.detail} /></div>`}
       ${row.note && html`<div class="q-detail">${row.note}</div>`}
       ${(q.options || []).length > 0 && html`<div class="opts" role=${q.multiSelect ? "group" : "radiogroup"}>
         ${q.options.map((o, i) => html`<button type="button" class=${`opt${(picked[q.id] || []).includes(o.label) ? " picked" : ""}`} disabled=${!pending || busy}
           role=${q.multiSelect ? "checkbox" : "radio"} aria-checked=${(picked[q.id] || []).includes(o.label)} onClick=${() => choose(q, o.label)}>
           <span class="letter">${LETTERS[i] || i + 1}</span>
-          <span>${o.label}${o.description && html`<span class="desc">${o.description}</span>`}</span>
+          <span><${MarkdownLine} plain text=${o.label} />${o.description && html`<span class="desc"><${MarkdownLine} plain text=${o.description} /></span>`}</span>
         </button>`)}
       </div>`}
     </div>`)}

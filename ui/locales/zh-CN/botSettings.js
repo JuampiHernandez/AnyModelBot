@@ -3,6 +3,10 @@ export default {
   skills: {
     "head": "技能",
     "note": "为这个机器人添加做事方法。改动会在当前任务结束后生效。",
+    "unsaved": "未能保存，请重试",
+    "viewLabel": "查看 {name}",
+    "state": {"active": "已生效", "waiting": "当前任务结束后生效", "loading": "加载中"},
+    "tag": {"mine": "我存的", "local": "本机导入", "zip": "本地 ZIP", "github": "GitHub"},
     "import": "导入 ZIP",
     "importSub": "每个 ZIP 包含一个技能，最大 20 MB；也可以把技能的 GitHub 链接发给机器人安装",
     "browse": "浏览技能库",

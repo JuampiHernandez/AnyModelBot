@@ -2,12 +2,13 @@
    不描边），一行一项、行间一条细线，开关用 Switch。
    设置分页在侧栏：和机器人列表同一种结构（shell.css 的 .side-list + .nav-item），列表撑满、账户区贴底。 */
 @layer app {
-.skill-list .name, .skill-list .sub { overflow-wrap: anywhere; }
-/* 名字旁的生效状态（已生效 / 下一条消息起生效 / 加载中），下面一行常驻的「试试这样说」：点了把这句填进对话的输入框 */
+.skill-list .name { overflow-wrap: anywhere; }
+/* 名字旁的生效状态（已生效 / 当前任务结束后生效 / 加载中） */
 .skill-list .skill-name { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
 .skill-list .skill-state { font-weight: var(--fw-regular); }
-.skill-list .skill-try, .apps-bot-row .skill-try { display: block; min-height: 0; margin-top: var(--space-1); padding: 0; text-align: left; font-size: var(--fs-xs); line-height: var(--lh-snug); color: var(--fg-2); overflow-wrap: anywhere; }
-.skill-list button.skill-try:hover, .apps-bot-row button.skill-try:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
+/* 常驻的一行「试试这样说」：点了把这句填进对话的输入框 */
+.apps-bot-row .skill-try { display: block; min-height: 0; margin-top: var(--space-1); padding: 0; text-align: left; font-size: var(--fs-xs); line-height: var(--lh-snug); color: var(--fg-2); overflow-wrap: anywhere; }
+.apps-bot-row button.skill-try:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
 /* 刚导入的那一行亮一下 */
 .skill-list .row.fresh { animation: skill-fresh var(--dur-sheen) var(--ease-out); }
 @keyframes skill-fresh { 0%, 40% { background: var(--sel); } 100% { background: transparent; } }

@@ -3,6 +3,10 @@ export default {
   skills: {
     "head": "Beceriler",
     "note": "Bu bota iş akışları ekle. Değişiklikler geçerli işi bitince etkili olur.",
+    "unsaved": "Kaydedilemedi. Yeniden dene",
+    "viewLabel": "{name} görüntüle",
+    "state": {"active": "Etkin", "waiting": "Geçerli görev bitince uygulanır", "loading": "Yükleniyor"},
+    "tag": {"mine": "Benim kaydettiğim", "local": "Bu bilgisayardan", "zip": "ZIP'ten", "github": "GitHub"},
     "import": "ZIP içe aktar",
     "importSub": "ZIP başına bir beceri, en fazla 20 MB. Yüklemek için bir becerinin GitHub bağlantısını da bota gönderebilirsin",
     "browse": "Becerilere göz at",

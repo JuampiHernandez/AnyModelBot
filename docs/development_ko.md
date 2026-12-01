@@ -291,6 +291,8 @@ MIT이며 `LICENSE`를 참고하세요. magpie(MIT, 수정한 화면 스타일 �
 
 내 스킬 라이브러리: `src/skills/library.ts`는 이 컴퓨터에서 가져온 항목과 라이브러리에 등록된 항목을 저장합니다(`skill-library/`, 패키지는 내용 다이제스트별, 봇은 켜짐/꺼짐만 기억). `UserSkills.libraryView`는 봇에 설치한 스킬과 내가 저장한 스킬을 같은 색인으로 합치며, 봇의 스킬은 다른 봇에 추가하거나 그 봇이 삭제될 때만 라이브러리에 등록합니다. `src/skills/local-import.ts`는 찾기(자동 루트 6곳, 선택한 폴더, 링크 경계), 확인 단계 검사(호출 제한, 개인 파일, 플랫폼 변수, 같은 내용 판정), 항목별 가져오기(요청 ID로 멱등, 확인 뒤 원본이 바뀌면 쓰지 않음)를 맡습니다. API는 `src/web/routes/skill-library.ts`에 있고, 찾기는 루프백으로 접속한 데스크톱 앱에만 열려 있습니다.
 
+데이터 가져오기(설정 › 데이터 가져오기): `src/dataimport/service.ts`가 엔진(검사, 미리보기, 항목별 쓰기, 원장, 배치, 취소, 재시도, 종료 후 확인)이고, `types.ts`는 원본 어댑터 인터페이스, `schedule-map.ts`는 실행 조건 변환(의미가 다르면 건너뜀), `memories.ts`는 기억 분할과 비밀 정보 제외를 맡습니다. 원본은 WorkBuddy(`workbuddy.ts`)뿐이며 위치와 형식을 아직 확인하지 못해 `confirmed`가 `false`입니다. 화면에는 가져오기 방식을 확인 중이라고 표시하고 API는 검사를 거부합니다. 가져온 규칙은 꺼져 있고 의존 항목이 갖춰져야 켤 수 있습니다(`src/tasks/imported.ts`). API는 `src/web/routes/data-import.ts`, 화면은 `ui/components/data-import.js`에 있습니다.
+
 `src/store/chat-search.ts`는 SQLite 메시지 검색 색인, 필터, 페이지 나누기, 원래 메시지의 주변 문맥을 담당합니다. 전체 검색은 `ui/screens/message-search.js`, 현재 대화 검색은 `ui/components/chat-search.js`에 있습니다. 검색은 로컬 DB를 직접 읽으며 모델을 호출하지 않습니다.
 
 관련 테스트는 `test/skills*.test.ts`와 `test/chat-search*.test.ts`입니다. 브라우저 검증용 Chromium 경로는 `AMB_TEST_CHROME`으로 지정할 수 있습니다. DSH가 있으면 스킬 발견, 로딩, 자료 읽기, 작업 중 비활성화도 검증합니다.

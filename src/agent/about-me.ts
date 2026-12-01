@@ -24,7 +24,8 @@ export const PER_TURN = 3;
 /** 变更历史保留多久 */
 export const HISTORY_MS = 30 * 86400_000;
 
-export type AboutSource = "chat" | "you" | "team";
+/** import：从别的应用导入、用户逐条勾选确认过的（PRD 2026-11-25 R5） */
+export type AboutSource = "chat" | "you" | "team" | "import";
 /** 先问的三类（证件号、银行卡号不存） */
 export type Sensitive = "address" | "phone" | "email";
 
@@ -35,8 +36,21 @@ export interface LineState {
   botId?: string;
   botName?: string;
   sensitive?: Sensitive;
+  /** 从哪个应用导入的（source 是 import 时） */
+  importedFrom?: string;
   createdAt: number;
   updatedAt: number;
+}
+
+/** 一次导入的来源记录：和那一句写在同一个文件里，一起写成或一起失败。句子删了记录还在（不自动补回） */
+export interface AboutImport {
+  app: string;
+  instance: string;
+  key: string;
+  digest: string;
+  batch: string;
+  lineId: string;
+  at: number;
 }
 
 export interface AboutLine extends LineState {
@@ -99,7 +113,11 @@ interface State {
   history: AboutChange[];
   suppressed: Suppressed[];
   proposals: AboutProposal[];
+  imports: AboutImport[];
 }
+
+/** 导入一句的结果：full 放不下（不截断）；duplicate 已经有一样的 */
+export type ImportLineResult = { kind: "added"; line: AboutLine } | { kind: "duplicate" | "full" | "secret" | "idOrCard" | "tooLong" | "empty" };
 
 export class AboutMeError extends Error {
   constructor(
@@ -225,12 +243,13 @@ export class AboutMe {
           history: Array.isArray(raw.history) ? raw.history : [],
           suppressed: Array.isArray(raw.suppressed) ? raw.suppressed : [],
           proposals: Array.isArray(raw.proposals) ? raw.proposals : [],
+          imports: Array.isArray(raw.imports) ? raw.imports : [],
         };
       }
     } catch {
       /* 还没有 */
     }
-    this.state = s ?? { v: 1, enabled: true, notice: false, migratedAt: 0, seq: 0, lines: [], history: [], suppressed: [], proposals: [] };
+    this.state = s ?? { v: 1, enabled: true, notice: false, migratedAt: 0, seq: 0, lines: [], history: [], suppressed: [], proposals: [], imports: [] };
     return this.state;
   }
 
@@ -242,8 +261,13 @@ export class AboutMe {
     s.proposals = s.proposals.filter((p) => p.at >= cutoff);
     fs.mkdirSync(this.root, { recursive: true, mode: 0o700 });
     const tmp = `${this.file}.${process.pid}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify(s, null, 1), { mode: 0o600 });
-    fs.renameSync(tmp, this.file);
+    try {
+      fs.writeFileSync(tmp, JSON.stringify(s, null, 1), { mode: 0o600 });
+      fs.renameSync(tmp, this.file);
+    } catch (e) {
+      fs.rmSync(tmp, { force: true });
+      throw e;
+    }
     if (changed) for (const fn of this.listeners) {
       try {
         fn();
@@ -463,6 +487,51 @@ export class AboutMe {
     s.history.push(change);
     this.save();
     return change;
+  }
+
+  // ---------- 从别的应用导入（dataimport/service.ts） ----------
+
+  /** 还能放下多少字（和机器人新记的上限是同一个） */
+  get room(): number {
+    return Math.max(0, ABOUT_ME_MAX - this.size(this.load().lines));
+  }
+
+  imports(): AboutImport[] {
+    return [...this.load().imports];
+  }
+
+  /** 用户删过、机器人不自动记回的那些句子 */
+  suppressedTexts(): string[] {
+    return this.load().suppressed.map((x) => x.text);
+  }
+
+  /**
+   * 追加一句用户勾选确认过的：只加不改，带锁（和在确认卡上点了「记下」一样）。句子、变更历史、来源记录一次写进文件；
+   * 写不进去（磁盘满）时内存里也恢复原样，不留半句。
+   */
+  importLine(text: string, o: Omit<AboutImport, "lineId" | "at">, appName: string): ImportLineResult {
+    const t = tidy(text);
+    if (!t) return { kind: "empty" };
+    if (t.length > ENTRY_MAX) return { kind: "tooLong" };
+    if (isIdOrCard(t)) return { kind: "idOrCard" };
+    if (looksSecret(t)) return { kind: "secret" };
+    const s = this.load();
+    if (s.lines.some((l) => squash(l.text) === squash(t))) return { kind: "duplicate" };
+    if (t.length + 3 > this.room) return { kind: "full" };
+    const now = this.now();
+    const line: AboutLine = { id: `l_${hex(5)}`, text: t, source: "import", locked: true, sensitive: sensitiveKind(t), importedFrom: appName, createdAt: now, updatedAt: now };
+    const before = { lines: s.lines, history: s.history, suppressed: s.suppressed, proposals: s.proposals, imports: s.imports, seq: s.seq };
+    s.lines = [...s.lines, line];
+    s.history = [...s.history, { id: `c_${hex(5)}`, at: now, op: "add", lineId: line.id, after: stateOf(line), by: "you" }];
+    s.suppressed = s.suppressed.filter((x) => squash(x.text) !== squash(t));
+    s.imports = [...s.imports, { ...o, lineId: line.id, at: now }];
+    try {
+      this.save();
+    } catch (e) {
+      Object.assign(s, before);
+      throw e;
+    }
+    return { kind: "added", line };
   }
 
   setEnabled(on: boolean): void {

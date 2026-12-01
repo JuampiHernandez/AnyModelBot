@@ -2,7 +2,11 @@
 export default {
   skills: {
     "head": "Skills",
-    "note": "Add workflows to this bot. Changes take effect after its current work finishes.",
+    "note": "Add ways of working for this bot. Changes take effect after the current task ends.",
+    "unsaved": "Couldn't save. Try again",
+    "viewLabel": "View {name}",
+    "state": {"active": "Active", "waiting": "Takes effect after the current task ends", "loading": "Loading"},
+    "tag": {"mine": "Saved by me", "local": "From this computer", "zip": "From ZIP", "github": "GitHub"},
     "import": "Import ZIP",
     "importSub": "One skill per ZIP, up to 20 MB. You can also send a skill's GitHub link to the bot to install it",
     "browse": "Browse skills",

@@ -4,6 +4,18 @@
 
 Aqui estão as mudanças que você vai notar no app. Para versões mais antigas, veja as [versões no GitHub](https://github.com/modelflare-ai/AnyModelBot/releases).
 
+## 0.1.50 - 2026-12-01
+
+### Novidades
+
+- **Fórmulas, diagramas e Markdown mais completo:** fórmulas LaTeX e diagramas Mermaid são desenhados na própria resposta. Você pode copiar o código de uma fórmula, ampliar um diagrama ou ver o código dele. Blocos de código concluídos são coloridos conforme a linguagem, e funcionam avisos, notas de rodapé, `<details>` recolhíveis e código, tabelas e fórmulas dentro de listas. Um `$` em preço ou caminho não é tratado como fórmula, e o que estiver malformado ou não carregar aparece como texto. Vale para conversas, grupos, histórico e painel de visualização, e o código e as fórmulas das suas mensagens também aparecem.
+- **Página Importar dados nas configurações:** aqui você poderá copiar tarefas agendadas e memórias do WorkBuddy, apenas adicionando, sem sobrescrever nem alterar a origem. O método de importação do WorkBuddy ainda está sendo confirmado, então ainda não é possível importar nesta versão. QwenWork, Claude Code, Codex e Doubao Work chegarão em breve. As habilidades continuam sendo importadas em Minha biblioteca de habilidades.
+
+### Melhorias e correções
+
+- **Detalhes da habilidade mais fáceis de ler:** a janela ficou mais larga e ocupa no máximo três quartos da altura, com o título e o botão de fechar sempre visíveis. Origem, bots que a usam, arquivos, data de importação e local aparecem separados, e você pode copiar o caminho completo. Descrições longas podem ser expandidas, e as instruções aparecem para leitura, sem o cabeçalho YAML nem imagens externas. O que não puder ser lido pode ser tentado de novo separadamente.
+- **Lista de habilidades mais clara:** cada linha mostra o nome, o estado real, uma etiqueta de origem e uma linha de descrição que não corta mais as palavras. Os exemplos foram para os detalhes. Enquanto um bot trabalha, ativar ou desativar informa que entra em vigor quando a tarefa atual terminar. Se não for possível salvar, o botão volta ao valor anterior e pede para tentar de novo.
+
 ## 0.1.49 - 2026-11-26
 
 ### Novidades

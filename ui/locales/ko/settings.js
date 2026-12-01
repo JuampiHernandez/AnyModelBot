@@ -2,6 +2,7 @@ export default {
   "tabs": {
     "general": "일반",
     "aboutMe": "내 정보",
+    dataImport: "데이터 가져오기",
     "collab": "봇 협업",
     "appearance": "화면 설정",
     "modelflare": "모델",

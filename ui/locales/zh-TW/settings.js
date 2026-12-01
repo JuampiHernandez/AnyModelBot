@@ -3,6 +3,7 @@ export default {
   tabs: {
     general: "一般",
     aboutMe: "關於我",
+    dataImport: "資料匯入",
     collab: "機器人協作",
     appearance: "外觀",
     modelflare: "模型",

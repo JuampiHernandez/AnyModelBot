@@ -16,11 +16,23 @@ https://github.com/tailwindlabs/heroicons/releases/tag/v2.2.0
 
 左右面板入口的 `panel-left` / `panel-right` 使用 Lucide 1.73.0，保留上一版圓角方框加豎線的圖形。原始碼與出處分別見 `ui/icons/lucide.js`、`ui/icons/lucide-source.json`；ISC / MIT 授權全文見 [ui/icons/lucide-LICENSE](./ui/icons/lucide-LICENSE)。
 
-## highlight.js（右側預覽的程式碼著色）
+## highlight.js（程式碼著色）
 
-右側預覽的程式碼檢視和 Markdown 程式碼塊使用 highlight.js 11.12.0 著色。只隨應用程式分發核心和常用的 31 種語言（官方 ES 模組建置，來自 npm 包 `@highlightjs/cdn-assets`），見 `ui/vendor/hljs/`，由 `scripts/vendor-hljs.mjs` 複製。highlight.js 使用 BSD-3-Clause 許可，版權屬於 Ivan Sagalaev 及貢獻者；完整授權條款見 [ui/vendor/hljs/LICENSE](./ui/vendor/hljs/LICENSE)。
+右側預覽的程式碼檢視、對話和文件裡的程式碼塊使用 highlight.js 11.12.0 著色。只隨應用程式分發核心和常用的 43 種語言（官方 ES 模組建置，來自 npm 包 `@highlightjs/cdn-assets`），見 `ui/vendor/hljs/`，由 `scripts/vendor-hljs.mjs` 複製。highlight.js 使用 BSD-3-Clause 許可，版權屬於 Ivan Sagalaev 及貢獻者；完整授權條款見 [ui/vendor/hljs/LICENSE](./ui/vendor/hljs/LICENSE)。
 
 https://github.com/highlightjs/highlight.js
+
+## KaTeX（公式排版）
+
+對話和右側預覽裡的公式使用 KaTeX 0.19.1 排版，化學式使用其中的 mhchem 擴充。只隨應用程式分發 ES 模組、樣式和 woff2 字型，見 `ui/vendor/katex/`，由 `scripts/vendor-markdown.mjs` 從 npm 包複製並核對校驗值。KaTeX 使用 MIT 許可，版權屬於 Khan Academy 及貢獻者；完整授權條款見 [ui/vendor/katex/LICENSE](./ui/vendor/katex/LICENSE)。
+
+https://github.com/KaTeX/KaTeX
+
+## Mermaid（圖表）
+
+對話和右側預覽裡的圖表使用 Mermaid 12.3.0 繪製，隨應用程式分發它的瀏覽器 ES 模組建置（已打包 d3、cytoscape、elkjs、DOMPurify 等相依套件，各自保留原許可，清單見 `ui/vendor/mermaid/VERSION`），見 `ui/vendor/mermaid/`，由 `scripts/vendor-markdown.mjs` 從 npm 包複製並核對校驗值。Mermaid 使用 MIT 許可，版權屬於 Knut Sveidqvist 及貢獻者；完整授權條款見 [ui/vendor/mermaid/LICENSE](./ui/vendor/mermaid/LICENSE)。
+
+https://github.com/mermaid-js/mermaid
 
 ## magpie（內建模型閘道，以二進制形式隨附；介面樣式部分改編自它）
 

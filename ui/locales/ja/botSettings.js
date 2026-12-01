@@ -2,6 +2,10 @@ export default {
   skills: {
     "head": "スキル",
     "note": "このボットに作業手順を追加します。変更は実行中の作業が終了してから反映されます。",
+    "unsaved": "保存できませんでした。もう一度お試しください",
+    "viewLabel": "{name} を表示",
+    "state": {"active": "有効", "waiting": "実行中のタスクが終わると反映", "loading": "読み込み中"},
+    "tag": {"mine": "自分で保存", "local": "このパソコンから", "zip": "ZIP から", "github": "GitHub"},
     "import": "ZIP をインポート",
     "importSub": "ZIP ごとにスキル 1 つ、最大 20 MB。スキルの GitHub リンクをボットに送ってインストールすることもできます",
     "browse": "スキルライブラリを見る",

@@ -61,7 +61,7 @@ Sohbetler, bellek, dosyalar ve API anahtarları cihazında kalır. Modeller [Mod
 
 Kurulumdan sonra kullanıma hazır: arka plan görevleri, zamanlanmış kurallar ve onayını bekleyen öğeler yerleşiktir.
 
-**0.1.49:** Geleneksel Çince (Tayvan) desteği eklendi. Ayarlar → Genel → Dil bölümünde 繁體中文（台灣） seçeneğini veya sistem dilini seçin. [Değişiklik günlüğü](./CHANGELOG_tr.md#0149---2026-11-26)
+**0.1.50:** LaTeX formülleri ve Mermaid diyagramları yanıtların içinde çizilir, kod diline göre renklendirilir; beceri listesi ve ayrıntıları daha okunaklı. [Değişiklik günlüğü](./CHANGELOG_tr.md#0150---2026-12-01)
 
 📥 [İndir](#-paketi-indir-ve-çalıştır) · 🌠 [Ekran görüntüleri](#-ekran-görüntüleri) · 🌟 [Özellikler](#-temel-özellikler) · 🆚 [Karşılaştır](#-anymodelbot-vs-grok-bot-openai-dots-ve-claude-duet) · 🔐 [Gizlilik](#-nasıl-çalışır-ve-gizlilik)
 
@@ -205,6 +205,7 @@ Bir bot bir sohbet penceresinden fazlasıdır: bir kişiliği, bir varsayılan m
 - **Çalışma klasörleri ve ZIP.** Masaüstü uygulamasında mesaj kutusunun üstünden bir klasör seçin; bot dosyaları yerinde okur ve düzenler (çalışma alanı erişimiyle bu klasördeki değişiklikler her seferinde onay istemez). Bir ZIP'i sohbete sürükleyin; ne yapılacağını söyleyince bot onu güvenle açar.
 - **Görseller oluşturma referansı olarak.** Modelflare'e giriş yapıp sohbete görsel ekleyin ve “Görsel oluşturmada referans olarak kullan”ı açın: sağ altta seçili model bunlardan yeni bir görsel oluşturur. Bir görsel oluşturma modeli seçip tek cümleyle de görsel oluşturabilirsiniz. Bir engel olduğunda mesaj kutusunun üstündeki not nedenini söyler.
 - **Bu bilgisayardan beceri içe aktarma.** Masaüstü uygulaması Claude Code, Codex, Cursor ve benzeri araçların bu bilgisayara kurduğu becerileri bulur ve gözden geçirdikten sonra tek seferde Beceri kitaplığıma aktarır; kitaplık her becerinin tek kopyasını tutar, açıp açmamaya her bot kendisi karar verir.
+- **Formüller ve diyagramlar.** Yanıtlarda LaTeX formülleri, Mermaid diyagramları, renkli kod, uyarı kutuları ve dipnotlar yerinde gösterilir; formülün kaynağını kopyalayabilir, diyagramı büyütebilirsin.
 - **Eğik çizgi komutları** olan `/model` ve `/reset` uygulamada ve her sohbet kanalında çalışır. Bir sohbet kanalında `/bot` başka bir bota geçer.
 
 <p align="center">

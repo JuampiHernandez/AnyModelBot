@@ -16,11 +16,23 @@ https://github.com/tailwindlabs/heroicons/releases/tag/v2.2.0
 
 Los controles de los paneles izquierdo y derecho usan `panel-left` / `panel-right` de Lucide 1.73.0, conservando el rectángulo redondeado con una línea vertical de la versión anterior. Código y procedencia: `ui/icons/lucide.js` y `ui/icons/lucide-source.json`. Licencias ISC / MIT completas: [ui/icons/lucide-LICENSE](./ui/icons/lucide-LICENSE).
 
-## highlight.js (resaltado de código en el panel de vista previa)
+## highlight.js (resaltado de código)
 
-La vista de código del panel de vista previa y los bloques de código de Markdown se resaltan con highlight.js 11.12.0. Solo se distribuyen el núcleo y 31 lenguajes comunes (la compilación oficial en módulos ES del paquete npm `@highlightjs/cdn-assets`), en `ui/vendor/hljs/`, copiados por `scripts/vendor-hljs.mjs`. highlight.js usa la licencia BSD-3-Clause, con derechos de autor de Ivan Sagalaev y colaboradores; la licencia completa está en [ui/vendor/hljs/LICENSE](./ui/vendor/hljs/LICENSE).
+La vista de código del panel de vista previa y los bloques de código de las conversaciones y los documentos se resaltan con highlight.js 11.12.0. Solo se distribuyen el núcleo y 43 lenguajes comunes (la compilación oficial en módulos ES del paquete npm `@highlightjs/cdn-assets`), en `ui/vendor/hljs/`, copiados por `scripts/vendor-hljs.mjs`. highlight.js usa la licencia BSD-3-Clause, con derechos de autor de Ivan Sagalaev y colaboradores; la licencia completa está en [ui/vendor/hljs/LICENSE](./ui/vendor/hljs/LICENSE).
 
 https://github.com/highlightjs/highlight.js
+
+## KaTeX (fórmulas)
+
+Las fórmulas de las conversaciones y del panel de vista previa se componen con KaTeX 0.19.1, con su extensión mhchem para la química. Solo se distribuyen los módulos ES, la hoja de estilos y las fuentes woff2, en `ui/vendor/katex/`, copiados del paquete npm con comprobación de integridad por `scripts/vendor-markdown.mjs`. KaTeX usa la licencia MIT, con derechos de autor de Khan Academy y colaboradores; la licencia completa está en [ui/vendor/katex/LICENSE](./ui/vendor/katex/LICENSE).
+
+https://github.com/KaTeX/KaTeX
+
+## Mermaid (diagramas)
+
+Los diagramas de las conversaciones y del panel de vista previa se dibujan con Mermaid 12.3.0. Su compilación en módulos ES para navegador se distribuye en `ui/vendor/mermaid/` (incluye d3, cytoscape, elkjs, DOMPurify y otras dependencias, cada una con su propia licencia; la lista está en `ui/vendor/mermaid/VERSION`), copiada del paquete npm con comprobación de integridad por `scripts/vendor-markdown.mjs`. Mermaid usa la licencia MIT, con derechos de autor de Knut Sveidqvist y colaboradores; la licencia completa está en [ui/vendor/mermaid/LICENSE](./ui/vendor/mermaid/LICENSE).
+
+https://github.com/mermaid-js/mermaid
 
 ## magpie (gateway de modelos integrado, distribuido como binario; parte de los estilos de la interfaz se adaptó de él)
 

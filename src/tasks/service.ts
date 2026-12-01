@@ -90,6 +90,7 @@ import {
   type RuleView,
 } from "./rules.js";
 import { lang as currentLang, t as tr, type Lang } from "../i18n/index.js";
+import { importMissing, type ImportMissing, type ImportNeeds } from "./imported.js";
 import { appName, defaultWhen, draftRule, libraryStrings, libraryTask, libraryTasks, sameParams, type ParamValues, type RoutineTask } from "./library.js";
 import { KEEP_MS, SWEEP_MS, WARN_MS, hasFiles, taskFolder } from "./retention.js";
 import { dirBytes } from "../agent/session-dirs.js";
@@ -211,6 +212,8 @@ export interface TaskServiceOptions {
   handoffs?: HandoffHooks;
   /** 任务库：内置应用连没连（connected 已连接、reauth 要重新授权、none 没连）；没有就当都没连 */
   appState?: (appId: string) => "connected" | "reauth" | "none";
+  /** 这个技能在这个机器人上开着没有（从别的应用导入的规则开启前要齐的依赖） */
+  skillOn?: (botId: string, name: string) => boolean;
 }
 
 /** 渠道单条消息最长多少字（简报超过就截断，末尾说完整内容在桌面端） */
@@ -2293,6 +2296,8 @@ export class TaskService {
     /** 任务库：结果样式（简报只给任务库的检查用）、来源 */
     resultStyle?: "line" | "brief";
     source?: RuleRow["source"];
+    /** 数据导入：从哪个应用来、开启前要齐的依赖 */
+    origin?: RuleRow["origin"];
   }): { rule?: RuleRow; error?: string } {
     if (!this.store.getBot(o.botId)) return { error: "bot not found" };
     let skill: RuleRow["skill"];
@@ -2351,6 +2356,7 @@ export class TaskService {
       ...(skill && kind === "check" ? { skill } : {}),
       resultStyle: kind === "check" && o.resultStyle === "brief" ? "brief" : "line",
       ...(o.source ? { source: o.source } : {}),
+      ...(o.origin ? { origin: o.origin } : {}),
       createdAt: now,
       updatedAt: now,
     });
@@ -2449,6 +2455,9 @@ export class TaskService {
       // 用的技能还有问题（删了、关了、要先回答、做不了、未验证）：不能重新开，说清原因
       const problem = reopened || SKILL_PAUSES.has(rule.pausedReason) ? this.ruleSkillProblem(rule) : undefined;
       if (problem && reopened) return { error: this.skillProblemText(rule, problem) };
+      // 从别的应用导入的：依赖没齐不能开（在任务详情里改好、连上、打开技能之后再开）
+      const blocked = reopened ? this.importBlocked({ ...rule, instruction: next.instruction ?? rule.instruction, trigger }) : undefined;
+      if (blocked) return { error: blocked };
     }
     if (reopened) (next.failures = 0), (next.pausedReason = "");
     if (mode === "off") next.pausedReason = "";
@@ -2474,6 +2483,20 @@ export class TaskService {
     return { rule: this.store.getRule(id) };
   }
 
+  private importNeeds(): ImportNeeds {
+    return { pathExists: (p) => fs.existsSync(p), skillOn: (b, n) => !!this.o.skillOn?.(b, n), appOn: (id) => this.o.appState?.(id) === "connected" };
+  }
+
+  /** 从别的应用导入、依赖没齐：不能开的那句话 */
+  private importBlocked(rule: RuleRow): string | undefined {
+    const missing = importMissing(rule, this.importNeeds(), this.now());
+    return missing.length ? tr("dataImport.depsMissing", { list: missing.map((m) => this.missingText(m)).join(tr("rules.daysSep")) }) : undefined;
+  }
+
+  private missingText(m: ImportMissing): string {
+    return tr(`dataImport.missing_${m.kind}` as const, { value: m.value });
+  }
+
   private stopRuleRuns(id: string): void {
     for (const run of this.store.listRuns({ ruleId: id, states: ["queued", "running", "settling"] })) {
       const live = this.live.get(run.id);
@@ -2492,6 +2515,8 @@ export class TaskService {
     if (rule.pausedReason === "budget" && this.monthSpent(rule) >= rule.monthBudgetUsd) return { error: tr("rules.monthUsed", { spent: usdText(this.monthSpent(rule)) }) };
     const problem = this.ruleSkillProblem(rule);
     if (problem) return { error: this.skillProblemText(rule, problem) };
+    const blocked = rule.mode === "off" ? this.importBlocked(rule) : undefined;
+    if (blocked) return { error: blocked };
     if (rule.pausedReason || rule.failures) {
       const mode = rule.mode === "off" ? "act" : rule.mode;
       this.store.updateRule(id, { failures: 0, pausedReason: "", mode, nextRunAt: this.nextFor({ trigger: rule.trigger, mode, pausedReason: "" }, this.now()), updatedAt: this.now() });
@@ -3551,6 +3576,7 @@ export class TaskService {
       ...(SKILL_PAUSES.has(rule.pausedReason) ? { pausedLine: this.skillProblemText(rule, this.ruleSkillProblem(rule) ?? { code: rule.pausedReason as RuleSkillProblem["code"] }) } : {}),
       resultStyle: rule.resultStyle ?? "line",
       ...(rule.source ? { source: this.sourceView(rule.source) } : {}),
+      ...(rule.origin ? { origin: { app: rule.origin.app, name: rule.origin.appName, missing: rule.mode === "off" ? importMissing(rule, this.importNeeds(), this.now()).map((m) => this.missingText(m)) : [] } } : {}),
     };
   }
 

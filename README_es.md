@@ -61,7 +61,7 @@ Las conversaciones, la memoria, los archivos y las claves de API se quedan en tu
 
 Listo para usar desde la instalación: las tareas en segundo plano, las reglas programadas y los asuntos que esperan tu visto bueno ya vienen integrados.
 
-**0.1.49:** Se añadió chino tradicional (Taiwán). Elige 繁體中文（台灣） en Ajustes → General → Idioma o usa el idioma del sistema. [Historial de cambios](./CHANGELOG_es.md#0149---2026-11-26)
+**0.1.50:** Las fórmulas LaTeX y los diagramas Mermaid se dibujan en las respuestas, el código se colorea según el lenguaje y la lista y los detalles de las habilidades se leen mejor. [Historial de cambios](./CHANGELOG_es.md#0150---2026-12-01)
 
 📥 [Descargar](#-descargar-y-ejecutar) · 🌠 [Capturas](#-capturas-de-pantalla) · 🌟 [Funciones](#-funciones-principales) · 🆚 [Comparativa](#-anymodelbot-frente-a-grok-bot-openai-dots-y-claude-duet) · 🔐 [Privacidad](#-cómo-funciona-y-privacidad)
 
@@ -205,6 +205,7 @@ Un bot es más que una ventana de chat: tiene una personalidad, un modelo predet
 - **Carpetas de trabajo y ZIP.** En la app de escritorio, elige una carpeta encima del cuadro de mensaje y el bot lee y edita los archivos donde están (con acceso de espacio de trabajo, los cambios dentro de esa carpeta no piden aprobación cada vez); arrastra un ZIP al chat y el bot lo extrae de forma segura cuando digas qué hacer.
 - **Imágenes como referencias para generar.** Con la sesión de Modelflare iniciada, añade imágenes a un chat y activa «Usar como referencias para generar imágenes»: el modelo elegido abajo a la derecha genera una imagen nueva a partir de ellas. También puedes elegir un modelo de generación de imágenes y crear una imagen con una frase. Si algo lo impide, una nota encima del cuadro de mensaje explica por qué.
 - **Importar habilidades desde este equipo.** La app de escritorio encuentra las habilidades que Claude Code, Codex, Cursor y herramientas similares instalaron en este equipo y, tras revisarlas, las importa de una vez a Mi biblioteca de habilidades; la biblioteca guarda una copia de cada habilidad y cada bot decide si la activa.
+- **Fórmulas y diagramas.** Las respuestas muestran fórmulas LaTeX, diagramas Mermaid, código coloreado, avisos y notas al pie; puedes copiar el código de una fórmula y ampliar un diagrama.
 - **Los comandos con barra**, como `/model` y `/reset`, funcionan en la app y en todos los canales de chat. En un canal de chat, `/bot` cambia a otro bot.
 
 <p align="center">

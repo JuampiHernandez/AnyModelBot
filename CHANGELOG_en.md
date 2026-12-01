@@ -4,6 +4,18 @@
 
 This covers changes you'll notice in the app. For older versions, see the [GitHub releases](https://github.com/modelflare-ai/AnyModelBot/releases).
 
+## 0.1.50 - 2026-12-01
+
+### New
+
+- **Formulas, diagrams and fuller Markdown:** LaTeX formulas and Mermaid diagrams in replies are drawn in place. You can copy a formula's source, enlarge a diagram or view its source. Finished code blocks are highlighted by language, and callouts, footnotes, collapsible `<details>` and code, tables and formulas inside lists work too. A `$` in a price or path isn't taken for a formula, and anything malformed or unavailable shows its original text. Chats, groups, message history and the preview panel all behave the same, and code and formulas in your own messages are shown too.
+- **Import data page in Settings:** this is where scheduled tasks and memories from WorkBuddy will be copied in, adding only, never overwriting and never changing the source. The WorkBuddy import method is still being confirmed, so nothing can be imported in this version. QwenWork, Claude Code, Codex and Doubao Work are coming soon. Skills are still imported in My skill library.
+
+### Improvements and fixes
+
+- **Skill details are easier to read:** the dialog is wider and at most three quarters of the window tall, with the title and close button always in view. Source, bots using the skill, files, import time and location are listed separately, and you can copy the full path. Long descriptions expand, and instructions are laid out for reading without the YAML header or remote images. A part that can't be read can be retried by itself.
+- **Clearer skill list:** each row shows the name, the real status, a source tag and one line of description that no longer cuts English words in half. Example prompts moved to the details. While a bot is working, turning a skill on or off says it takes effect after the current task ends. If a change can't be saved, the switch goes back and asks you to try again.
+
 ## 0.1.49 - 2026-11-26
 
 ### New

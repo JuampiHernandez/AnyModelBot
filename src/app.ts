@@ -72,6 +72,10 @@ import { COMPACT_ENDPOINT, serverCompactionEnabled, type CompactEndpoint } from 
 import type { BotSettings } from "./agent/settings.js";
 import { UserSkills } from "./skills/service.js";
 import { LocalImports } from "./skills/local-import.js";
+import { DataImports, dataScope } from "./dataimport/service.js";
+import { workbuddy } from "./dataimport/workbuddy.js";
+import type { ImportSource } from "./dataimport/types.js";
+import { MAX_RULES } from "./tasks/rules.js";
 import { SkillInstalls } from "./skills/installs.js";
 import { SkillDrafts } from "./skills/drafts.js";
 import { skillState } from "./skills/display.js";
@@ -105,8 +109,8 @@ export interface DesktopHooks {
    */
   saveFileAs?(src: string, name: string): Promise<{ canceled: true } | { canceled?: false; path: string; folder: string }>;
   /** 输入框上方的「选择文件夹…」：弹出系统的目录选择器，返回选中的路径；取消返回 undefined（folders/service.ts） */
-  /** 系统目录选择器；purpose 为 skills 时（从本机导入技能）显示隐藏目录、记住另一处上次的位置 */
-  pickFolder?(o?: { purpose?: "skills" }): Promise<string | undefined>;
+  /** 系统目录选择器；purpose 为 skills（从本机导入技能）、import（数据导入）时显示隐藏目录、各自记住上次的位置 */
+  pickFolder?(o?: { purpose?: "skills" | "import" }): Promise<string | undefined>;
   /** 右侧预览 HTML 的「在浏览器中打开」：用系统默认浏览器打开本机网页（.html 的默认程序可能是编辑器） */
   openFileInBrowser?(p: string): Promise<void>;
   openInBrowser(): void;
@@ -186,6 +190,8 @@ export interface AppOptions {
   printQrToTerminal?: boolean;
   /** 写 <dataDir>/logs/app.log（默认 true） */
   fileLog?: boolean;
+  /** 测试注入：数据导入的来源（默认 WorkBuddy 的适配器） */
+  importSource?: ImportSource;
   /** 测试注入：主人的时区（免打扰、续期提醒；默认本机的） */
   timeZone?: string;
   /** 测试注入：主动消息的每天上限、合并间隔（delivery/index.ts） */
@@ -243,6 +249,8 @@ export class App {
   readonly userSkills: UserSkills;
   /** 从本机导入技能（「我的技能库」和机器人设置里的「从本机导入…」） */
   readonly localImports: LocalImports;
+  /** 数据导入（设置 › 数据导入）：从别的应用复制定时任务和记忆（dataimport/service.ts） */
+  readonly dataImports: DataImports;
   /** 对话里的技能安装卡片：按 GitHub 链接读取、确认后装到这个机器人（skills/installs.ts） */
   readonly skillInstalls: SkillInstalls;
   /** 对话里「存成技能」的草稿卡：确认后存进「我的技能」（skills/drafts.ts、skills/mine.ts） */
@@ -325,6 +333,17 @@ export class App {
       enable: (id, botId) => void this.userSkills.useLibrary(id, botId, true),
       findImported: (importId, key) => this.userSkills.library.list().find((e) => e.importId === importId && e.itemKey === key),
       botName: (id) => this.store.getBot(id)?.name,
+      picker: () => this.desktop?.pickFolder,
+    });
+    this.dataImports = new DataImports({
+      store: this.store,
+      source: opts.importSource ?? workbuddy,
+      aboutMe: () => this.agent.aboutMe,
+      scope: () => dataScope(config.dataDir, this.account?.isolationKey ?? "local"),
+      bot: (id) => this.store.getBot(id),
+      createTask: (o) => this.tasks.createRule({ ...o, conversationId: `${o.botId}:web:console`, mode: "off", missedPolicy: "skip" }),
+      tasksFull: (botId) => this.store.listRules({ botId }).length >= MAX_RULES,
+      ruleExists: (id) => this.store.getRule(id)?.undoneUntil === 0,
       picker: () => this.desktop?.pickFolder,
     });
     this.outbox = new Outbox(this.store);
@@ -479,6 +498,7 @@ export class App {
         return c && b && this.store.getBot(botId)?.settings.budget.enabled ? { ...b, at: c.at } : undefined;
       },
       mySkills: this.userSkills.mine,
+      skillOn: (botId, name) => this.userSkills.isOn(botId, name),
       // 任务库：必需的应用连没连（没账号 = 没连；要用户处理凭证 = 要重新授权；其余算连着）
       appState: (id) => {
         const v = this.apps.view().apps.find((a) => a.key === id);

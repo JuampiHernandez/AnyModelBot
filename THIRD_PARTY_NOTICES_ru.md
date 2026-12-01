@@ -16,11 +16,23 @@ https://github.com/tailwindlabs/heroicons/releases/tag/v2.2.0
 
 Для левой и правой панелей используются `panel-left` / `panel-right` из Lucide 1.73.0 — прежний скруглённый прямоугольник с вертикальной линией. Исходный код и происхождение: `ui/icons/lucide.js` и `ui/icons/lucide-source.json`. Полные лицензии ISC / MIT: [ui/icons/lucide-LICENSE](./ui/icons/lucide-LICENSE).
 
-## highlight.js (подсветка кода в панели предпросмотра)
+## highlight.js (подсветка кода)
 
-Код в панели предпросмотра и блоки кода в Markdown подсвечиваются с помощью highlight.js 11.12.0. В приложение входят только ядро и 31 распространённый язык (официальная сборка ES-модулей из npm-пакета `@highlightjs/cdn-assets`) — в `ui/vendor/hljs/`, их копирует `scripts/vendor-hljs.mjs`. Лицензия BSD-3-Clause, авторские права принадлежат Ivan Sagalaev и участникам проекта; полный текст лицензии — в [ui/vendor/hljs/LICENSE](./ui/vendor/hljs/LICENSE).
+Код в панели предпросмотра и блоки кода в диалогах и документах подсвечиваются с помощью highlight.js 11.12.0. В приложение входят только ядро и 43 распространённый язык (официальная сборка ES-модулей из npm-пакета `@highlightjs/cdn-assets`) — в `ui/vendor/hljs/`, их копирует `scripts/vendor-hljs.mjs`. Лицензия BSD-3-Clause, авторские права принадлежат Ivan Sagalaev и участникам проекта; полный текст лицензии — в [ui/vendor/hljs/LICENSE](./ui/vendor/hljs/LICENSE).
 
 https://github.com/highlightjs/highlight.js
+
+## KaTeX (формулы)
+
+Формулы в диалогах и панели предпросмотра набираются с помощью KaTeX 0.19.1, химические — с его расширением mhchem. В приложение входят только ES-модули, таблица стилей и шрифты woff2 — в `ui/vendor/katex/`, их копирует из npm-пакета с проверкой целостности `scripts/vendor-markdown.mjs`. Лицензия MIT, авторские права принадлежат Khan Academy и участникам проекта; полный текст лицензии — в [ui/vendor/katex/LICENSE](./ui/vendor/katex/LICENSE).
+
+https://github.com/KaTeX/KaTeX
+
+## Mermaid (диаграммы)
+
+Диаграммы в диалогах и панели предпросмотра строятся с помощью Mermaid 12.3.0. В приложение входит его браузерная сборка ES-модулей (вместе с d3, cytoscape, elkjs, DOMPurify и другими зависимостями под их собственными лицензиями; список — в `ui/vendor/mermaid/VERSION`) — в `ui/vendor/mermaid/`, её копирует из npm-пакета с проверкой целостности `scripts/vendor-markdown.mjs`. Лицензия MIT, авторские права принадлежат Knut Sveidqvist и участникам проекта; полный текст лицензии — в [ui/vendor/mermaid/LICENSE](./ui/vendor/mermaid/LICENSE).
+
+https://github.com/mermaid-js/mermaid
 
 ## magpie — встроенный шлюз моделей и источник части стилей интерфейса
 

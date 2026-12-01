@@ -52,6 +52,17 @@ export const RELEASE = {
   days: 30,
   /** 各版本的一句话亮点（可选），没有就显示"AnyModelBot {version} 已发布" */
   highlights: {
+    "0.1.50": {
+      "zh": "公式和图表直接显示，技能更好读",
+      "zh-TW": "公式和圖表直接顯示，技能更好讀",
+      "en": "Formulas and diagrams in replies, clearer skills",
+      "ja": "返信に数式と図を表示、スキルも見やすく",
+      "ko": "답변에 수식과 다이어그램 표시, 더 보기 쉬운 스킬",
+      "ru": "Формулы и диаграммы в ответах, понятнее навыки",
+      "es": "Fórmulas y diagramas en las respuestas, habilidades más claras",
+      "pt": "Fórmulas e diagramas nas respostas, habilidades mais claras",
+      "tr": "Yanıtlarda formül ve diyagramlar, daha net beceriler",
+    },
     "0.1.49": {
       "zh": "繁体中文（台湾）",
       "zh-TW": "新增台灣繁體中文",

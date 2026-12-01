@@ -2,6 +2,7 @@ export default {
   "tabs": {
     "general": "一般",
     "aboutMe": "わたしについて",
+    dataImport: "データの取り込み",
     "collab": "ボット連携",
     "appearance": "外観",
     "modelflare": "モデル",

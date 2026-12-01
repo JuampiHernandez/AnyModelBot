@@ -4,6 +4,18 @@
 
 Uygulamada fark edeceğin değişiklikler burada. Daha eski sürümler için [GitHub sürümlerine](https://github.com/modelflare-ai/AnyModelBot/releases) bak.
 
+## 0.1.50 - 2026-12-01
+
+### Yenilikler
+
+- **Formüller, diyagramlar ve daha eksiksiz Markdown:** yanıtlardaki LaTeX formülleri ve Mermaid diyagramları yerinde çizilir. Formülün kaynağını kopyalayabilir, diyagramı büyütebilir veya kaynağını görebilirsin. Tamamlanan kod blokları diline göre renklendirilir; uyarı kutuları, dipnotlar, açılır kapanır `<details>` ve listelerin içindeki kod, tablo ve formüller de çalışır. Fiyat ya da yoldaki `$` formül sayılmaz; hatalı veya yüklenemeyen içerik özgün metniyle gösterilir. Sohbetlerde, gruplarda, geçmişte ve önizleme panelinde aynıdır; kendi mesajlarındaki kod ve formüller de gösterilir.
+- **Ayarlarda Veri içe aktar sayfası:** WorkBuddy’deki zamanlanmış görevler ve anılar ileride buradan kopyalanacak; yalnızca ekler, üzerine yazmaz ve kaynağı değiştirmez. WorkBuddy içe aktarma yöntemi henüz doğrulanıyor, bu yüzden bu sürümde içe aktarma yapılamaz. QwenWork, Claude Code, Codex ve Doubao Work yakında. Beceriler yine Beceri kitaplığım’dan içe aktarılır.
+
+### İyileştirmeler ve düzeltmeler
+
+- **Beceri ayrıntıları daha okunaklı:** pencere genişledi ve en fazla pencerenin dörtte üçü kadar yüksek; başlık ve kapatma düğmesi hep görünür. Kaynak, kullanan botlar, dosyalar, içe aktarma zamanı ve konum ayrı gösterilir, tam yol kopyalanabilir. Uzun açıklamalar genişler; yönergeler baştaki YAML ve dış görseller olmadan okuma biçiminde gösterilir. Okunamayan bölüm tek başına yeniden denenebilir.
+- **Daha net beceri listesi:** her satırda ad, gerçek durum, kaynak etiketi ve sözcükleri ortadan kesmeyen tek satır açıklama var. Örnek cümleler ayrıntılara taşındı. Bot çalışırken açma ve kapama “Geçerli görev bitince uygulanır” diye belirtilir. Kaydedilemezse anahtar eski değerine döner ve yeniden denemeni ister.
+
 ## 0.1.49 - 2026-11-26
 
 ### Yenilikler

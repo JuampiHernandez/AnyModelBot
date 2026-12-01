@@ -3,6 +3,7 @@ export default {
   tabs: {
     general: "常规",
     aboutMe: "关于我",
+    dataImport: "数据导入",
     collab: "机器人协作",
     appearance: "外观",
     modelflare: "模型",

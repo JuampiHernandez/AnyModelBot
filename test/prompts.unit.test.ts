@@ -364,7 +364,7 @@ describe.skipIf(!runtime)("提示词约定", () => {
 describe("渠道说明与第一条消息", () => {
   it("每个渠道一句；什么附加内容都没有时就是用户消息本身", () => {
     expect(placeLine({ channel: "feishu", kind: "group" })).toBe("飞书群聊（支持 Markdown）");
-    expect(placeLine({ channel: "web", kind: "dm" })).toBe("本机网页对话（支持 Markdown）");
+    expect(placeLine({ channel: "web", kind: "dm" })).toBe("本机网页对话（支持 Markdown、LaTeX 公式和 Mermaid 图表）");
     expect(segmentInput({ text: "你好" })).toBe("你好");
     // 开着记忆但还没有记忆：照样说明是空的
     expect(segmentInput({ memory: "", text: "你好" })).toContain("（目前为空）");

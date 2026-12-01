@@ -108,6 +108,8 @@ export interface RuleView {
   resultStyle?: "line" | "brief";
   /** 从任务库建的：任务名按当前语言；任务下架了是 removed */
   source?: { id: string; version: number; params: Record<string, unknown>; title?: string; removed?: boolean };
+  /** 从别的应用导入的：应用，以及开启前还缺什么（关着的才查） */
+  origin?: { app: string; name: string; missing: string[] };
 }
 
 export function whenOf(rule: Pick<RuleRow, "trigger">, withZone = false, l: Lang = currentLang()): string {

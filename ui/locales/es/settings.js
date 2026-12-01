@@ -3,6 +3,7 @@ export default {
   tabs: {
     general: "General",
     aboutMe: "Sobre mí",
+    dataImport: "Importar datos",
     collab: "Colaboración entre bots",
     appearance: "Apariencia",
     modelflare: "Modelos",

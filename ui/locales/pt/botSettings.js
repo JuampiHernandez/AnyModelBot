@@ -3,6 +3,10 @@ export default {
   skills: {
     "head": "Habilidades",
     "note": "Adicione fluxos de trabalho a este bot. As alterações entram em vigor depois que o trabalho atual dele terminar.",
+    "unsaved": "Não foi possível salvar. Tente de novo",
+    "viewLabel": "Ver {name}",
+    "state": {"active": "Ativa", "waiting": "Entra em vigor quando a tarefa atual terminar", "loading": "Carregando"},
+    "tag": {"mine": "Salva por mim", "local": "Deste computador", "zip": "De ZIP", "github": "GitHub"},
     "import": "Importar ZIP",
     "importSub": "Uma habilidade por ZIP, até 20 MB. Você também pode enviar ao bot o link do GitHub de uma habilidade para instalá-la",
     "browse": "Ver habilidades",

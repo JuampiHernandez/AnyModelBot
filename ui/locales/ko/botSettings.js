@@ -2,6 +2,10 @@ export default {
   skills: {
     "head": "스킬",
     "note": "이 봇에 작업 방법을 추가합니다. 변경 사항은 진행 중인 작업이 끝난 후 적용됩니다.",
+    "unsaved": "저장하지 못했습니다. 다시 시도하세요",
+    "viewLabel": "{name} 보기",
+    "state": {"active": "적용됨", "waiting": "현재 작업이 끝나면 적용", "loading": "불러오는 중"},
+    "tag": {"mine": "내가 저장함", "local": "이 컴퓨터에서", "zip": "ZIP에서", "github": "GitHub"},
     "import": "ZIP 가져오기",
     "importSub": "ZIP당 스킬 1개, 최대 20 MB. 스킬의 GitHub 링크를 봇에게 보내 설치할 수도 있습니다",
     "browse": "스킬 라이브러리 보기",

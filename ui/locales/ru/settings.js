@@ -2,6 +2,7 @@ export default {
   tabs: {
     general: "Основные",
     aboutMe: "Обо мне",
+    dataImport: "Импорт данных",
     collab: "Совместная работа ботов",
     appearance: "Оформление",
     modelflare: "Модели",

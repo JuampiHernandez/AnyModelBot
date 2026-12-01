@@ -9,7 +9,7 @@ import { scopeLabel } from "../../agent/memory.js";
 import { publicChange, publicLine, publicProposal } from "./about-me.js";
 import { t } from "../../i18n/index.js";
 import { FolderError, type FolderBinding } from "../../folders/service.js";
-import { HttpError, readJson, send, publicBot, publicMessage, CollectReply, webEvent, consoleConvId, publicApproval, accountCall, isLoopback, type Route, type WebContext } from "../http.js";
+import { HttpError, readJson, send, publicBot, publicMessage, CollectReply, webEvent, consoleConvId, publicApproval, accountCall, isLoopback, localReason, type Route, type WebContext } from "../http.js";
 
 /** 界面发回来的「以后都允许」只留下原来就有的（撤销可以，添加不行） */
 function keepGranted(cur: Record<string, Record<string, string>>, next: unknown): Record<string, Record<string, string>> {
@@ -108,7 +108,7 @@ export function botsRoutes(ctx: WebContext, previews = new FilePreviews()): Rout
         }
       }
       const sub = seg.slice(2).join("/");
-      if (seg[2] === "skills") return skillsApi(req, res, url, id, seg.slice(3), app.userSkills, readJson, () => { void app.agent.refreshIdle(); }, () => app.agent.skillRuntime(id));
+      if (seg[2] === "skills") return skillsApi(req, res, url, id, seg.slice(3), app.userSkills, readJson, () => { void app.agent.refreshIdle(); }, () => app.agent.skillRuntime(id), { botName: (b) => app.store.getBot(b)?.name ?? "", local: !localReason(app, req) });
       if (sub === "settings" && m === "GET") return send(res, 200, { settings: bot.settings, computerUse: app.agent.computerUse(id) });
       if (sub === "settings" && m === "PUT") {
         const b = await readJson(req);

@@ -47,7 +47,7 @@ export function MyLibraryScreen({ bots }) {
   const items = lib.items ? sortItems(lib.items, lang) : null;
   const needle = fold(q.trim());
   const rows = items ? items.filter((i) => !needle || [i.title, i.name, i.summary, i.description].some((f) => f && fold(f).includes(needle))) : null;
-  const view = (item) => openSkillDetail({ kind: "library", id: item.id, name: item.name, onChanged: () => loadMyLibrary().catch(() => {}) });
+  const view = (item) => openSkillDetail({ kind: "library", id: item.id, name: item.name, seed: { name: item.name, title: item.title, summary: item.summary, description: item.description }, onChanged: () => loadMyLibrary().catch(() => {}) });
   const remove = async (item) => {
     if (!(await confirmSheet({ title: t("skillLib.removeTitle", { name: item.title || item.name }), body: t("skillLib.removeBody"), confirmLabel: t("skillLib.remove"), danger: true }))) return;
     setBusy(item.id);
