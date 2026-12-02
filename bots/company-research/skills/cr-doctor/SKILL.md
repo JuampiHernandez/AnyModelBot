@@ -40,7 +40,9 @@ description: 检查尽调的运行环境：本机有没有上游 Company Researc
 
 上游的 `/config` 只告诉我们 OpenRouter 和 OpenAI 有没有配置，以及默认模型。Tavily 和 Gemini 的情况查不到，不要猜，也不要去读 .env 文件。上游缺 Key 时任务会失败，把它返回的错误告诉用户。
 
-轨 B 不需要任何 Key：搜索用 `web_search` 和 `web_fetch`。用户想用 Tavily，就到 App 的设置里选搜索接口，选好后 `web_search` 会自动走它。
+轨 B 不需要任何 Key：搜索用 `web_search` 和 `web_fetch`。用户想用 Tavily 或 Firecrawl，就到 App 的设置里选搜索接口，选好后 `web_search` 会自动走它。
+
+用户要融资、管理层这类公司和人员数据时，也可以在「应用与技能」里把 Firecrawl 的 MCP 服务器（`https://mcp.firecrawl.dev/v2/mcp`，请求头带自己的 Firecrawl Key）加成自定义连接器，用 [Firecrawl Alexandria](https://alexandria.firecrawl.dev/categories/company?utm_source=anymodelbot&utm_medium=integration) 里的公司和人员数据源；连上后用 `app_tools` 找工具。Key 由用户自己填。
 
 ## 用户问有哪些模型
 

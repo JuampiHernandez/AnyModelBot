@@ -418,7 +418,7 @@ export default {
     webSearch: {
       name: "Web araması",
       sub: "Varsayılan ücretsiz arama. Eklediğin anahtar önce kullanılır",
-      keys: "arama web internet tavily exa bocha zhipu keenable searxng search",
+      keys: "arama web internet tavily exa bocha zhipu keenable firecrawl searxng search",
       auto: "Otomatik",
       bocha: "Bocha",
       zhipu: "Zhipu",

@@ -401,6 +401,17 @@ describe("带 Key 的接口", () => {
     ]);
   });
 
+  it("Firecrawl：Bearer，query + limit + origin；data.web[].title / url / description", () => {
+    const r = keyedRequest(cfg("firecrawl"), "q", 8)!;
+    expect(r.url).toBe("https://api.firecrawl.dev/v2/search");
+    expect(headers(r).authorization).toBe("Bearer k-123456");
+    expect(body(r)).toEqual({ query: "q", limit: 8, origin: "anymodelbot" });
+    expect(r.parse({ success: true, data: { web: [{ title: "F", url: "https://f/", description: "fd", position: 1 }, { title: "G", url: "https://g/" }, { title: "bad", url: "ftp://x" }] } })).toEqual([
+      { url: "https://f/", title: "F", snippet: "fd" },
+      { url: "https://g/", title: "G" },
+    ]);
+  });
+
   it("SearXNG：GET <地址>/search?q=…&format=json，不用 Key；results[].url / title / content / publishedDate", () => {
     const r = keyedRequest(normalizeWebSearch({ provider: "searxng", url: "https://searx.example/sub" }), "a b", 8)!;
     expect(r.url).toBe("https://searx.example/sub/search?q=a%20b&format=json");
